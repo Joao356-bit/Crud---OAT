@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>CRUD Usuários</title>
+</head>
+<body>
+  <h1>CRUD com Array</h1>
+
+  <button onclick="listarUsuarios()">Listar Usuários</button>
+  <button onclick="criarUsuario()">Criar Usuário</button>
+
+  <pre id="saida"></pre>
+
+  <script>
+    const API_URL = "http://localhost:3000";
+
+    async function listarUsuarios() {
+      const res = await fetch(`${API_URL}/read`);
+      const data = await res.json();
+      document.getElementById("saida").innerText = JSON.stringify(data, null, 2);
+    }
+
+    async function criarUsuario() {
+      const nome = prompt("Digite o nome:");
+      const email = prompt("Digite o email:");
+      const res = await fetch(`${API_URL}/create`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome, email })
+      });
+      const data = await res.json();
+      alert("Usuário criado!");
+      listarUsuarios();
+    }
+  </script>
+</body>
+</html>
